@@ -1,0 +1,64 @@
+@if(win){
+<app-win>
+  <div class="win-message">
+    <h1> 🎉 ניצחת! כל הכבוד! 🎉</h1>
+  </div>
+</app-win>
+}
+@else{
+
+
+<h1>בול פגיעה</h1>
+  
+<div class="border-main">
+    <div class="select">
+  
+  @for(color of arrToCount;track $index){
+        <button [disabled]="currentLine.includes(color)" [style.background-color]='color' style="border-radius:50px ;width: 100px;height: 100px;"(click)="addChoise(color)">{{color}}</button>
+            <!-- <button [disabled]="arrColor[Math.floor(ind/4)].includes(color)" [style.background-color]='color' style="border-radius:50px ;width: 100px;height: 100px;"(click)="addChoise(color)">{{color}}</button> -->
+
+    }
+</div>
+
+<div class="arrColor">
+@for(item of arrColor; track $index; let i=$index){
+    <div class="row">
+     @for(y of item; track $index){
+<div [style.background-color]='y'  class="circle" style="border-radius:50px ;width: 100px;height: 100px;"></div>
+   
+}  
+@if(ind/4>=i+1){
+<app-check 
+   [arrToCheck]="item"
+   [randomArr]="randomArr"
+   (winChange)="onWinChange($event)">
+</app-check>
+
+
+  <!-- (winChange)="win($event)" -->
+}
+
+</div>
+}
+<!-- @for(arrToCheck of arrColor;track arrToCheck ){
+
+@if(indCheck==4){
+  <app-check [arrToCheck]=""></app-check>
+}
+} -->
+<!-- <app-rand-secreate [arrToCountRand]="arrToCount" (rand)="getFromRand($event)"> </app-rand-secreate> -->
+<!-- <div class="palette">
+  <div
+    class="palette-item"
+    *ngFor="let color of arrToCount"
+    [style.background]="color"
+    (click)="addChoise(color)"
+    title="{{ color }}"
+  ></div> -->
+<!-- </div> -->
+</div>
+
+</div>
+}
+
+
